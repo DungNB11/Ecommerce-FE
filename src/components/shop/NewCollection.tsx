@@ -21,6 +21,7 @@ export const NewCollection = () => {
         {new_collections.map((p: Product) => (
           <Item
             key={p.id}
+            id={p.id}
             image={p.image}
             name={p.name}
             new_price={p.new_price}

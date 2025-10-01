@@ -12,6 +12,7 @@ export const Popular = () => {
         {data_product.map((p) => (
           <Item
             key={p.id}
+            id={p.id}
             image={p.image}
             name={p.name}
             new_price={p.new_price}

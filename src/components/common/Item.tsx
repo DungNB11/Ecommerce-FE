@@ -1,13 +1,20 @@
+import { useNavigate } from "react-router-dom";
+
 export type ItemProps = {
+  id: number;
   image: string;
   name: string;
   new_price: number;
   old_price: number;
 };
 
-export const Item = ({ image, name, new_price, old_price }: ItemProps) => {
+export const Item = ({ id, image, name, new_price, old_price }: ItemProps) => {
+  const navigate = useNavigate();
   return (
-    <div className="group w-full max-w-[350px] rounded-xl border border-neutral-200 bg-white p-3 shadow-xs transition-all hover:shadow-md">
+    <div
+      className="group w-full max-w-[350px] rounded-xl border border-neutral-200 bg-white p-3 shadow-xs transition-all hover:shadow-md cursor-pointer"
+      onClick={() => navigate(`/product/${id}`)}
+    >
       <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-neutral-50">
         <img
           src={image}

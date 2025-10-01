@@ -2,6 +2,7 @@ import { ShoppingCart } from "lucide-react";
 import logo from "../../assets/Frontend_Assets/logo.png";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { useCartStore } from "@/store/cart";
 
 type NavItem = {
   label: string;
@@ -10,14 +11,15 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { label: "Shop", href: "/" },
-  { label: "Men", href: "/mens" },
-  { label: "Women", href: "/womens" },
-  { label: "Kids", href: "/kids" },
+  { label: "Men", href: "/men" },
+  { label: "Women", href: "/women" },
+  { label: "Kids", href: "/kid" },
 ];
 
 export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
+  const getTotalItems = useCartStore((state) => state.getTotalItems());
   const isActive = (href: string) => location.pathname === href;
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
@@ -72,7 +74,7 @@ export default function Navbar() {
           >
             <ShoppingCart className="h-5 w-5" />
             <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-semibold text-white shadow-sm">
-              0
+              {getTotalItems}
             </span>
           </Link>
         </div>
